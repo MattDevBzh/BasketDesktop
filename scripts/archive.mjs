@@ -77,11 +77,11 @@ try {
 
   // The smoke test writes its frame only once the renderer has reported that the game is ready.
   const args = ['--smoke-test', '--user-data-dir=' + path.join(temp, 'user')];
-  // Use the software renderer on GitHub's virtual Apple Silicon display only.
+  // Use the software renderer on GitHub's virtual Mac displays only.
   // Normal launches and local tests keep Electron's default graphics settings.
-  if (mac && arch === 'arm64' && process.env.GITHUB_ACTIONS === 'true') {
+  if (mac && process.env.GITHUB_ACTIONS === 'true') {
     args.push('--disable-gpu');
-    console.log('Virtual Apple Silicon display: software rendering');
+    console.log('Virtual Mac display: software rendering');
   }
   const env = { ...process.env, BASKET_SMOKE_DIR: temp };
   console.log('Launching extracted app', filename);
