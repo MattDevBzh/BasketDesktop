@@ -1,0 +1,22 @@
+{
+  "name": "basket-desktop",
+  "productName": "BasketDesktop",
+  "version": "0.4.2",
+  "description": "Un panier, un ballon et votre bureau. Mini basket physique pour Windows et macOS.",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.mjs",
+    "package:win": "node scripts/package.cjs win32 x64",
+    "package:mac": "node scripts/package.cjs darwin arm64 && node scripts/package.cjs darwin x64"
+  },
+  "devDependencies": {
+    "@electron/asar": "4.3.4",
+    "@electron/packager": "20.3.1",
+    "electron": "44.13.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

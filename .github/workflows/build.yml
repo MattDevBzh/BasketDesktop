@@ -1,0 +1,87 @@
+name: BasketDesktop
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: '${{ matrix.label }}'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows x64
+            platform: win32
+            arch: x64
+          - os: macos-26
+            label: Mac Apple Silicon
+            platform: darwin
+            arch: arm64
+          - os: macos-26-intel
+            label: Mac Intel
+            platform: darwin
+            arch: x64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Check platform and release version
+        shell: bash
+        run: |
+          node -e "require('node:assert/strict').equal(process.platform+'-'+process.arch, '${{ matrix.platform }}-${{ matrix.arch }}')"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+          fi
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - name: Package native app
+        run: node scripts/package.cjs ${{ matrix.platform }} ${{ matrix.arch }}
+      - name: Verify ZIP contents and launch the extracted app
+        run: node scripts/archive.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BasketDesktop-${{ matrix.platform }}-${{ matrix.arch }}
+          path: dist/*.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Prepare release
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: BasketDesktop-*
+          path: release-files
+          merge-multiple: true
+      - name: Attach the three checked archives and their SHA-256 digests
+        working-directory: release-files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          files=("BasketDesktop-Windows-x64-$GITHUB_REF_NAME.zip" "BasketDesktop-macOS-arm64-$GITHUB_REF_NAME.zip" "BasketDesktop-macOS-x64-$GITHUB_REF_NAME.zip")
+          sha256sum "${files[@]}" > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title "BasketDesktop $GITHUB_REF_NAME" --generate-notes "${files[@]}" SHA256SUMS.txt

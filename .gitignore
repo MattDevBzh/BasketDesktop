@@ -1,0 +1,12 @@
+node_modules/
+dist/
+qa/
+*.log
+.DS_Store
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.bundle
+*.zip

@@ -1,0 +1,20 @@
+BASKETDESKTOP  •  0.4.2
+Un ballon et un panier au-dessus de vos fenêtres.
+
+POUR JOUER
+Windows     Décompressez tout le ZIP. Lancez BasketDesktop.exe dans son dossier.
+Mac         Décompressez le ZIP. Glissez BasketDesktop.app dans Applications et ouvrez-la.
+
+Attrapez le ballon, faites un geste vers le panier et relâchez en plein mouvement.
+Un panier rapporte 2 points de près et 3 points de loin.
+Déplacez le panier en le faisant glisser sur le bureau.
+Double-cliquez sur le ballon pour le propulser dans une direction aléatoire.
+Un clic droit sur le ballon ou le panier ouvre les réglages et permet de quitter.
+
+RACCOURCIS
+Masquer ou afficher le jeu     Ctrl + Alt + B    /    ⌘ + ⌥ + B
+Rappeler le ballon             Ctrl + Alt + R    /    ⌘ + ⌥ + R
+
+Le score et les réglages restent sur cet ordinateur. Le jeu fonctionne hors ligne.
+Les versions Windows ne sont pas signées. Les versions Mac ne sont pas notariées par Apple.
+Aide et téléchargements    https://github.com/MattDevBzh/BasketDesktop
