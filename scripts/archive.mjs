@@ -26,8 +26,9 @@ function verifyPayload(asar) {
     for (const item of fs.readdirSync(root, { recursive: true })) {
       const file = path.join(root, item);
       if (!fs.statSync(file).isFile()) continue;
+      // ASAR walks directories using the host separator. Normalize only for the file list.
       const name = file.split(path.sep).join('/');
-      assert(fs.readFileSync(file).equals(extractFile(asar, name)), name);
+      assert(fs.readFileSync(file).equals(extractFile(asar, file)), name);
       expected.add(name);
     }
   }
@@ -57,6 +58,7 @@ function verifyMac(app, executable) {
 
 try {
   fs.rmSync(zip, { force: true });
+  console.log('Creating and extracting', filename);
   if (mac) {
     run('ditto', ['-c', '-k', '--sequesterRsrc', '--keepParent', path.join('dist', folder), zip]);
     run('ditto', ['-x', '-k', zip, temp]);
@@ -64,6 +66,7 @@ try {
     run('tar.exe', ['-a', '-cf', zip, '-C', 'dist', folder]);
     run('tar.exe', ['-xf', zip, '-C', temp]);
   }
+  console.log('Checking archive', fs.statSync(zip).size, 'bytes');
   const extracted = path.join(temp, folder);
   const app = path.join(extracted, 'BasketDesktop.app');
   const executable = mac ? path.join(app, 'Contents/MacOS/BasketDesktop') : path.join(extracted, 'BasketDesktop.exe');
@@ -75,12 +78,14 @@ try {
   // The smoke test writes its frame only once the renderer has reported that the game is ready.
   const args = ['--smoke-test', '--user-data-dir=' + path.join(temp, 'user')];
   const env = { ...process.env, BASKET_SMOKE_DIR: temp };
+  console.log('Launching extracted app', filename);
   const stdout = run(executable, args, { env, timeout: 45_000 });
   const image = fs.readFileSync(path.join(temp, 'electron-smoke.png'));
   assert.equal(image.readUInt32BE(0), 0x89504e47);
   assert(image.readUInt32BE(16) > 0 && image.readUInt32BE(20) > 0);
   console.log('SMOKE_OK', filename, stdout.trim());
   if (mac) {
+    console.log('Launching with macOS LaunchServices');
     const log = path.join(temp, 'launch.log');
     run('open', ['-n', '-W', '--stdout', log, '--stderr', path.join(temp, 'launch.err'), app, '--args', ...args], { timeout: 45_000 });
     assert(fs.readFileSync(log, 'utf8').includes('SMOKE_OK'));
