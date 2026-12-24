@@ -16,7 +16,7 @@ const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 const folder = 'BasketDesktop-' + process.platform + '-' + arch;
 const filename = 'BasketDesktop-' + (mac ? 'macOS' : 'Windows') + '-' + arch + '-v' + pkg.version + '.zip';
 const zip = path.resolve('dist', filename);
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'basketdesktop-'));
+const temp = fs.mkdtempSync(path.join(process.env.RUNNER_TEMP || os.tmpdir(), 'basketdesktop-'));
 
 function verifyPayload(asar) {
   const manifest = JSON.parse(extractFile(asar, 'package.json'));
@@ -77,9 +77,32 @@ try {
 
   // The smoke test writes its frame only once the renderer has reported that the game is ready.
   const args = ['--smoke-test', '--user-data-dir=' + path.join(temp, 'user')];
+  // Use the software renderer on GitHub's virtual Apple Silicon display only.
+  // Normal launches and local tests keep Electron's default graphics settings.
+  if (mac && arch === 'arm64' && process.env.GITHUB_ACTIONS === 'true') {
+    args.push('--disable-gpu');
+    console.log('Virtual Apple Silicon display: software rendering');
+  }
   const env = { ...process.env, BASKET_SMOKE_DIR: temp };
   console.log('Launching extracted app', filename);
-  const stdout = run(executable, args, { env, timeout: 45_000 });
+  // A helper process can keep stdout open after the main app has stopped.
+  // Write into files and bound the lifetime of the test process itself.
+  const out = path.join(temp, 'direct.log');
+  const err = path.join(temp, 'direct.err');
+  const outFd = fs.openSync(out, 'w');
+  const errFd = fs.openSync(err, 'w');
+  try {
+    run(executable, args, {
+      env, timeout: 45_000, killSignal: 'SIGKILL', stdio: ['ignore', outFd, errFd]
+    });
+  } catch (error) {
+    console.error(fs.readFileSync(err, 'utf8').slice(-2000));
+    throw error;
+  } finally {
+    fs.closeSync(outFd);
+    fs.closeSync(errFd);
+  }
+  const stdout = fs.readFileSync(out, 'utf8');
   const image = fs.readFileSync(path.join(temp, 'electron-smoke.png'));
   assert.equal(image.readUInt32BE(0), 0x89504e47);
   assert(image.readUInt32BE(16) > 0 && image.readUInt32BE(20) > 0);
@@ -87,7 +110,7 @@ try {
   if (mac) {
     console.log('Launching with macOS LaunchServices');
     const log = path.join(temp, 'launch.log');
-    run('open', ['-n', '-W', '--stdout', log, '--stderr', path.join(temp, 'launch.err'), app, '--args', ...args], { timeout: 45_000 });
+    run('open', ['-n', '-W', '--stdout', log, '--stderr', path.join(temp, 'launch.err'), app, '--args', ...args], { timeout: 45_000, killSignal: 'SIGKILL' });
     assert(fs.readFileSync(log, 'utf8').includes('SMOKE_OK'));
     console.log('LAUNCH_SERVICES_OK');
   }
