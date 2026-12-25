@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111311">
+  <title>BasketDesktop — Du basket sur ton bureau pour Windows et Mac</title>
+  <meta name="description" content="Lance un ballon par-dessus tes fenêtres. Essaie un tir ici, puis télécharge BasketDesktop pour Windows ou macOS. Le jeu fonctionne hors ligne, sans compte.">
+  <link rel="canonical" href="https://mattdevbzh.github.io/BasketDesktop/">
+  <meta property="og:title" content="BasketDesktop — Ton bureau, ton terrain.">
+  <meta property="og:description" content="Un ballon et un panier par-dessus tes fenêtres. Essaie le jeu sur cette page, puis installe-le sur PC ou Mac.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mattdevbzh.github.io/BasketDesktop/">
+  <meta property="og:image" content="https://mattdevbzh.github.io/BasketDesktop/tir-fixe.webp">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="demo.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#jeu">Aller au jeu</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="basket" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="currentColor"/>
+      <g fill="none" stroke="#111311" stroke-width="2.2" transform="rotate(-32 20 20)">
+        <path d="M20 0v40M0 20h40M4 6q18 14 0 28M36 6q-18 14 0 28"/>
+      </g>
+    </symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 3.8 10.2 2.5v8.7H1zm10.6-1.5L23 .7v10.5H11.6zM1 12.6h9.2v8.8L1 20.1zm10.6 0H23v10.7l-11.4-1.7z"/></symbol>
+    <symbol id="mac" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.1 12.7c0-2 1.6-3 1.7-3.1-1-1.5-2.6-1.7-3.2-1.7-1.4-.2-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .7 1.1 1.6 2.2 2.8 2.1 1.1 0 1.6-.7 3-.7s2-1 2.7-2.1c.8-1.2 1.2-2.4 1.2-2.5-.1 0-2.3-.9-2.3-3.9ZM14.8 6.4c.6-.8 1.1-1.8 1-2.9-1 .1-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.9-1.5Z" transform="translate(-2 -2) scale(1.16)"/></symbol>
+  </svg>
+  <header id="haut">
+    <div class="wrap bar">
+      <a class="brand" href="#haut"><svg aria-hidden="true"><use href="#basket"/></svg>Basket<span>Desktop</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#jeu">Le jeu</a><a href="#commandes">Commandes</a><a href="#telecharger">Télécharger</a>
+        <a class="repo" href="https://github.com/MattDevBzh/BasketDesktop" aria-label="BasketDesktop sur GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.08.55-.17.55-.38v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.88.31-1.59.83-2.15-.08-.21-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.66 7.66 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.12.52.56.83 1.27.83 2.15 0 3.07-1.87 3.74-3.66 3.94.29.25.55.74.55 1.49v2.19c0 .21.15.47.55.38A8 8 0 0 0 8 0Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="titre">
+      <div class="wrap intro">
+        <div class="copy">
+          <p class="label">Basket de bureau</p>
+          <h1 id="titre">Ton bureau,<br><em>ton terrain.</em></h1>
+          <p class="lead">Un ballon, un panier, et tes fenêtres en guise de décor. Combien de points entre deux compilations&nbsp;?</p>
+          <a class="button" href="#telecharger"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Télécharger le jeu</a>
+          <p class="platform">Windows et macOS <span>·</span> Hors ligne <span>·</span> Sans compte</p>
+        </div>
+        <div class="playground" id="demo" role="group" aria-label="Démo jouable de BasketDesktop">
+          <svg class="court" viewBox="0 0 860 800" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="1.5" transform="rotate(-13 530 412)">
+              <path d="M900 28H519a383 383 0 1 0 0 766h381M920 254H484v314h436"/>
+              <path d="M484 254a157 157 0 0 0 0 314"/>
+              <path d="M484 568a157 157 0 0 0 0-314" stroke-dasharray="14 12"/>
+              <path d="M715 303a108 108 0 0 0 0 216h86V303Z"/>
+            </g>
+          </svg>
+          <div class="scene">
+            <svg class="arc" viewBox="0 0 580 480" aria-hidden="true">
+              <path d="M100 260 Q230 -73 349 232" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 11"/>
+            </svg>
+            <img class="standin hoop" src="assets/sprites/hoop.webp" alt="Panier de basket">
+            <img class="standin ball" src="assets/sprites/ball.webp" alt="Ballon de basket">
+            <canvas width="1160" height="960" aria-hidden="true"></canvas>
+            <button type="button" id="shoot" hidden aria-label="Tirer au panier" aria-describedby="hint"></button>
+            <div class="note" hidden>
+              <svg viewBox="0 0 74 64" aria-hidden="true"><path d="M68 58C16 60 17 10 39 22C52 30 33 46 8 7M7 23 7 6l17 4"/></svg>
+              <span>À toi de jouer !</span>
+            </div>
+            <div class="scoreline" hidden>
+              <output aria-live="polite" aria-label="Score de la démo">0 point</output>
+              <button type="button" id="reset" aria-label="Remettre le score à zéro et rappeler le ballon" title="Recommencer">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 2.3 8"/></svg>
+              </button>
+            </div>
+          </div>
+          <p id="hint" hidden>Touche le ballon ou lance-le d’un geste.</p>
+        </div>
+      </div>
+    </section>
+    <section class="game" id="jeu" aria-labelledby="jeu-titre">
+      <div class="wrap showcase">
+        <div class="visual">
+          <img width="1160" height="522" id="preview" src="tir-fixe.webp" loading="lazy" alt="Sur un bureau illustré, le ballon passe au-dessus du terminal et file vers le panier, suivi d’étoiles.">
+          <button type="button" id="replay" hidden>
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 2v16l12-8z"/></svg>
+            <span>Voir le tir</span>
+          </button>
+        </div>
+        <div>
+          <p class="label">Le jeu</p>
+          <h2 id="jeu-titre">Un tir entre <br>deux fenêtres.</h2>
+          <p>Le ballon rebondit sur les bords de l’écran. Déplace le panier où tu veux, même sur ton deuxième écran. Tes clics passent à travers le reste du terrain, tu peux continuer à travailler.</p>
+          <p>Deux points de près, trois de loin. Pour marquer le troisième, lâche le ballon à une distance du panier d’au moins 40&nbsp;% de la largeur de ton écran de départ.</p>
+        </div>
+      </div>
+    </section>
+    <section id="commandes" aria-labelledby="commandes-titre">
+      <div class="wrap manual">
+        <div>
+          <p class="label">Commandes</p>
+          <h2 id="commandes-titre">À toi de <br>jouer.</h2>
+          <a class="minor" href="#demo" hidden>Essayer un tir dans la démo</a>
+        </div>
+        <div class="commands">
+          <details open>
+            <summary>Comment lancer le ballon ?</summary>
+            <p>Attrape-le, fais un geste vers le panier et relâche en plein mouvement. Si tu t’arrêtes avant de lâcher, le ballon tombe. Double-clique dessus pour un rebond surprise.</p>
+          </details>
+          <details>
+            <summary>Comment déplacer le panier ?</summary>
+            <p>Fais-le glisser avec la souris. Un clic droit permet de le retourner, de le masquer ou de choisir tes écrans. Ce menu permet aussi de quitter le jeu.</p>
+          </details>
+          <details>
+            <summary>Comment masquer le jeu ou rappeler le ballon ?</summary>
+            <p>Pour afficher ou masquer le jeu, utilise <kbd>Ctrl + Alt + B</kbd> sur Windows ou <kbd>⌘ + ⌥ + B</kbd> sur Mac.</p>
+            <p>Pour rappeler le ballon, remplace le <kbd>B</kbd> par un <kbd>R</kbd>. Ton score et tes réglages restent sur ton ordinateur.</p>
+          </details>
+          <details>
+            <summary>Le secret de la traînée d’étoiles</summary>
+            <p>Dans l’application, garde le clic enfoncé sur le ballon. Dessine cette suite à la souris en marquant une courte pause entre chaque geste, puis relâche.</p>
+            <p class="sequence" aria-label="Haut, haut, bas, bas, gauche, droite, gauche, droite">↑ ↑ ↓ ↓ ← → ← →</p>
+            <p>Vise environ 30 pixels par mouvement et une pause de 0,2 seconde. Les étoiles te suivent jusqu’à la fermeture du jeu.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="telecharger" aria-labelledby="download-title">
+      <div class="wrap downloads">
+        <p class="label">Téléchargements <span>·</span> {{version}}</p>
+        <h2 id="download-title">Installe ton terrain.</h2>
+        <div class="files">
+          <a href="{{windowsUrl}}"><svg class="os" aria-hidden="true"><use href="#windows"/></svg><span>Windows<small>x64 · ZIP · {{windowsSize}}</small></span><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+          <a href="{{siliconUrl}}"><svg class="os" aria-hidden="true"><use href="#mac"/></svg><span>Mac Apple Silicon<small>ARM64 · ZIP · {{siliconSize}}</small></span><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+          <a href="{{intelUrl}}"><svg class="os" aria-hidden="true"><use href="#mac"/></svg><span>Mac Intel<small>x64 · ZIP · {{intelSize}}</small></span><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+        </div>
+        <div class="install">
+          <div><h3>Sur Windows</h3><p>Fais un clic droit sur le ZIP et choisis <strong>Extraire tout</strong>. Ouvre <strong>BasketDesktop.exe</strong> dans le dossier extrait. Garde tous les fichiers ensemble.</p></div>
+          <div><h3>Sur macOS 13 ou plus récent</h3><p>Dans le menu Pomme, ouvre <strong>À propos de ce Mac</strong> pour identifier ta puce Apple ou ton processeur Intel. Décompresse le ZIP et glisse <strong>BasketDesktop.app</strong> dans Applications.</p></div>
+        </div>
+        <p class="warning">Windows peut afficher un avertissement, car la version PC n’est pas signée. Les versions Mac ont une signature locale et ne sont pas notariées par Apple.</p>
+        <div class="links"><a href="{{shaUrl}}">Empreintes SHA-256</a><a href="https://github.com/MattDevBzh/BasketDesktop/releases">Toutes les versions</a><a href="https://github.com/MattDevBzh/BasketDesktop#installation">Guide d’installation</a></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#haut"><svg aria-hidden="true"><use href="#basket"/></svg>Basket<span>Desktop</span></a>
+      <p>Un jeu de <a href="https://github.com/MattDevBzh">MattDevBzh</a></p>
+      <a href="https://github.com/MattDevBzh/BasketDesktop">Voir le code sur GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+name: BasketDesktop Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - 'scripts/build-site.mjs'
+      - 'scripts/site-template.mjs'
+      - 'test/site.test.mjs'
+      - 'assets/icon.svg'
+      - 'assets/sprites/**'
+      - 'docs/visuels/tir*.webp'
+      - 'src/physics.mjs'
+      - 'src/draw.mjs'
+      - 'src/stars.mjs'
+      - '.github/workflows/pages.yml'
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  site:
+    if: github.repository == 'MattDevBzh/BasketDesktop' && (github.event_name == 'release' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'release' && 'main' || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: npm test
+      - name: Install WebP encoder
+        run: |
+          if ! command -v cwebp; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends webp
+          fi
+      - name: Build from the latest published release
+        run: node scripts/build-site.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/site
+          retention-days: 1
+
+  deploy:
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

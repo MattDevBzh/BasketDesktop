@@ -14,6 +14,7 @@
 </p>
 
 <p align="center">
+  <a href="https://mattdevbzh.github.io/BasketDesktop/#demo"><strong>Essayer un tir dans le navigateur</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/MattDevBzh/BasketDesktop/releases/tag/v0.4.2"><b>Version 0.4.2</b></a> &nbsp;·&nbsp;
   <a href="#installation">Installation</a> &nbsp;·&nbsp;
   <a href="#commandes">Commandes</a> &nbsp;·&nbsp;
